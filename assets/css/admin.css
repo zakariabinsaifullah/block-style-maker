@@ -1,0 +1,33 @@
+.bsm-meta-box {
+    padding: 10px;
+}
+
+.bsm-field {
+    margin-bottom: 20px;
+}
+
+.bsm-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.bsm-helper-text {
+    background: #f0f0f1;
+    padding: 10px;
+    border-left: 4px solid #72aee6;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.bsm-helper-text code {
+    background: none;
+    font-weight: bold;
+    color: #2271b1;
+}
+
+/* CodeMirror Tweaks */
+.CodeMirror {
+    border: 1px solid #ccc;
+    height: 300px;
+}
