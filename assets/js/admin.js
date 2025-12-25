@@ -20,6 +20,15 @@ jQuery(document).ready(function ($) {
             }
             $targetBlocks.append(option);
         });
+
+        // Initialize Slim Select
+        new SlimSelect({
+            select: '#bsm-target-blocks',
+            settings: {
+                placeholderText: 'Select Blocks',
+                searchPlaceholder: 'Search blocks...',
+            }
+        });
     }
 
     // Initialize CodeMirror
@@ -90,4 +99,46 @@ jQuery(document).ready(function ($) {
 
     // Initial update
     updateSelector();
+
+    // Copy to clipboard
+    // Copy to clipboard
+    $('#bsm-copy-selector').on('click', function (e) {
+        e.preventDefault();
+        const selectorText = $generatedSelector.text();
+        const $successMsg = $('#bsm-copy-success');
+
+        if (!selectorText) return;
+
+        function showSuccess() {
+            $successMsg.fadeIn(200).delay(2000).fadeOut(200);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(selectorText).then(showSuccess).catch(function (err) {
+                console.error('Clipboard API failed', err);
+                fallbackCopy(selectorText);
+            });
+        } else {
+            fallbackCopy(selectorText);
+        }
+
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                showSuccess();
+            } catch (err) {
+                console.error('Fallback copy failed', err);
+                alert('Failed to copy selector. Please copy it manually.');
+            }
+
+            document.body.removeChild(textarea);
+        }
+    });
 });

@@ -1,10 +1,12 @@
 <?php
 /**
  * Plugin Name: Block Style Maker
- * Description: Create custom block styles for any existing block.
+ * Description: Create custom block styles for any existing blocks.
  * Version: 1.0.0
- * Author: Antigravity
+ * Author: Zakaria Binsaifullah
  * Text Domain: block-style-maker
+ * License: GPL-2.0+
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

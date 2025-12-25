@@ -13,8 +13,6 @@ class BSM_Renderer {
 	public function register_styles() {
 		$registered_styles = get_option( 'bsm_registered_styles', array() );
 
-        // var_dump( $registered_styles ); 
-
 		if ( empty( $registered_styles ) || ! is_array( $registered_styles ) ) {
 			return;
 		}
