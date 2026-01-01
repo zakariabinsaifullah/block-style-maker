@@ -1,0 +1,39 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - '*'
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Prepare Release Artifact
+        run: |
+          # 1. Create a temporary directory for the plugin zip
+          mkdir block-style-maker
+
+          # 2. Copy project files to the temporary directory
+          rsync -rc --exclude-from='.distignore' --exclude 'block-style-maker' . block-style-maker/
+
+          # 3. CLEANUP: Force remove any .DS_Store files that slipped through
+          find block-style-maker -name ".DS_Store" -type f -delete
+
+          # 4. Zip the clean directory
+          zip -r block-style-maker.zip block-style-maker
+      - name: Create Release
+        uses: ncipollo/release-action@v1.14.0
+        with:
+          artifacts: 'block-style-maker.zip'
+          token: ${{ secrets.TOKEN }}
+          allowUpdates: true
+          makeLatest: true
+          tag: ${{ github.ref_name }}
+          body: 'Release ${{ github.ref_name }}'
