@@ -1,18 +1,18 @@
-.bsm-meta-box {
+.blsm-meta-box {
     padding: 10px;
 }
 
-.bsm-field {
+.blsm-field {
     margin-bottom: 20px;
 }
 
-.bsm-field label {
+.blsm-field label {
     display: block;
     font-weight: 600;
     margin-bottom: 5px;
 }
 
-.bsm-helper-text {
+.blsm-helper-text {
     background: #f0f0f1;
     padding: 10px;
     border-left: 4px solid #72aee6;
@@ -22,7 +22,7 @@
     align-items: center;
 }
 
-.bsm-helper-text code {
+.blsm-helper-text code {
     background: none;
     font-weight: bold;
     color: #2271b1;

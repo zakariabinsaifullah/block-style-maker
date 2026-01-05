@@ -4,11 +4,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class BSM_Cache {
+class BLSM_Cache {
 
 	public function update_cache() {
 		$args = array(
-			'post_type'      => 'bsm_style',
+			'post_type'      => 'blsm_style',
 			'posts_per_page' => -1,
 			'post_status'    => 'publish',
 		);
@@ -20,8 +20,8 @@ class BSM_Cache {
 			while ( $query->have_posts() ) {
 				$query->the_post();
 				$post_id = get_the_ID();
-				$target_blocks = get_post_meta( $post_id, '_bsm_target_blocks', true );
-				$css_code = get_post_meta( $post_id, '_bsm_css_code', true );
+				$target_blocks = get_post_meta( $post_id, '_blsm_target_blocks', true );
+				$css_code = get_post_meta( $post_id, '_blsm_css_code', true );
 				$style_name = get_post_field( 'post_name', $post_id );
 				$label = get_the_title();
 
@@ -42,6 +42,6 @@ class BSM_Cache {
 			wp_reset_postdata();
 		}
 
-		update_option( 'bsm_registered_styles', $registered_styles );
+		update_option( 'blsm_registered_styles', $registered_styles );
 	}
 }

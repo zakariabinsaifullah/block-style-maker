@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class BSM_CPT {
+class BLSM_CPT {
 
 	public function init() {
 		add_action( 'init', array( $this, 'register_post_type' ) );
@@ -20,12 +20,12 @@ class BSM_CPT {
 			'attributes'            => __( 'Item Attributes', 'block-style-maker' ),
 			'parent_item_colon'     => __( 'Parent Item:', 'block-style-maker' ),
 			'all_items'             => __( 'All Block Styles', 'block-style-maker' ),
-			'add_new_item'          => __( 'Add New Block Style', 'block-style-maker' ),
+			'add_new_item'          => __( 'Add New Style', 'block-style-maker' ),
 			'add_new'               => __( 'Add New', 'block-style-maker' ),
-			'new_item'              => __( 'New Item', 'block-style-maker' ),
-			'edit_item'             => __( 'Edit Block Style', 'block-style-maker' ),
-			'update_item'           => __( 'Update Block Style', 'block-style-maker' ),
-			'view_item'             => __( 'View Block Style', 'block-style-maker' ),
+			'new_item'              => __( 'New Style', 'block-style-maker' ),
+			'edit_item'             => __( 'Edit Style', 'block-style-maker' ),
+			'update_item'           => __( 'Update Style', 'block-style-maker' ),
+			'view_item'             => __( 'View Style', 'block-style-maker' ),
 			'view_items'            => __( 'View Block Styles', 'block-style-maker' ),
 			'search_items'          => __( 'Search Block Style', 'block-style-maker' ),
 			'not_found'             => __( 'Not found', 'block-style-maker' ),
@@ -59,6 +59,6 @@ class BSM_CPT {
 			'capability_type'     => 'page',
 			'menu_icon'           => 'dashicons-art',
 		);
-		register_post_type( 'bsm_style', $args );
+		register_post_type( 'blsm_style', $args );
 	}
 }

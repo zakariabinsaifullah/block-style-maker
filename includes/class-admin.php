@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class BSM_Admin {
+class BLSM_Admin {
 
 	private $cache;
 
@@ -18,8 +18,8 @@ class BSM_Admin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		
 		// Custom Columns
-		add_filter( 'manage_bsm_style_posts_columns', array( $this, 'add_admin_columns' ) );
-		add_action( 'manage_bsm_style_posts_custom_column', array( $this, 'render_admin_columns' ), 10, 2 );
+		add_filter( 'manage_blsm_style_posts_columns', array( $this, 'add_admin_columns' ) );
+		add_action( 'manage_blsm_style_posts_custom_column', array( $this, 'render_admin_columns' ), 10, 2 );
 	}
 
 	public function enqueue_scripts( $hook ) {
@@ -29,18 +29,18 @@ class BSM_Admin {
 			return;
 		}
 
-		if ( 'bsm_style' !== $post->post_type ) {
+		if ( 'blsm_style' !== $post->post_type ) {
 			return;
 		}
 
 		// Enqueue CodeMirror
 		$settings = wp_enqueue_code_editor( array( 'type' => 'text/css' ) );
 
-		wp_enqueue_style( 'bsm-slimselect-css', BSM_URL . 'assets/css/slimselect.css', array(), '2.8.2' );
-		wp_enqueue_style( 'bsm-admin-css', BSM_URL . 'assets/css/admin.css', array( 'bsm-slimselect-css' ), BSM_VERSION );
+		wp_enqueue_style( 'blsm-slimselect-css', BLSM_URL . 'assets/css/slimselect.css', array(), '2.8.2' );
+		wp_enqueue_style( 'blsm-admin-css', BLSM_URL . 'assets/css/admin.css', array( 'blsm-slimselect-css' ), BLSM_VERSION );
 
-		wp_enqueue_script( 'bsm-slimselect-js', BSM_URL . 'assets/js/slimselect.min.js', array(), '2.8.2', true );
-		wp_enqueue_script( 'bsm-admin-js', BSM_URL . 'assets/js/admin.js', array( 'jquery', 'bsm-slimselect-js' ), BSM_VERSION, true );
+		wp_enqueue_script( 'blsm-slimselect-js', BLSM_URL . 'assets/js/slimselect.min.js', array(), '2.8.2', true );
+		wp_enqueue_script( 'blsm-admin-js', BLSM_URL . 'assets/js/admin.js', array( 'jquery', 'blsm-slimselect-js' ), BLSM_VERSION, true );
 
 		// Pass available blocks to JS
 		$registered_blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
@@ -57,7 +57,7 @@ class BSM_Admin {
 			return strcmp( $a['title'], $b['title'] );
 		} );
 
-		wp_localize_script( 'bsm-admin-js', 'bsmData', array(
+		wp_localize_script( 'blsm-admin-js', 'blsmData', array(
 			'codeEditor' => $settings,
 			'blocks' => $blocks_data,
 		) );
@@ -65,51 +65,51 @@ class BSM_Admin {
 
 	public function add_meta_boxes() {
 		add_meta_box(
-			'bsm_style_options',
+			'blsm_style_options',
 			__( 'Style Options', 'block-style-maker' ),
 			array( $this, 'render_meta_box' ),
-			'bsm_style',
+			'blsm_style',
 			'normal',
 			'high'
 		);
 	}
 
 	public function render_meta_box( $post ) {
-		wp_nonce_field( 'bsm_save_style', 'bsm_nonce' );
+		wp_nonce_field( 'blsm_save_style', 'blsm_nonce' );
 
-		$target_blocks = get_post_meta( $post->ID, '_bsm_target_blocks', true );
+		$target_blocks = get_post_meta( $post->ID, '_blsm_target_blocks', true );
 		if ( ! is_array( $target_blocks ) ) {
 			$target_blocks = array();
 		}
-		$css_code = get_post_meta( $post->ID, '_bsm_css_code', true );
+		$css_code = get_post_meta( $post->ID, '_blsm_css_code', true );
 		?>
-		<div class="bsm-meta-box">
-			<div class="bsm-field">
-				<label for="bsm-target-blocks"><?php esc_html_e( 'Target Blocks', 'block-style-maker' ); ?></label>
-				<select id="bsm-target-blocks" name="bsm_target_blocks[]" multiple style="width: 100%; height: 200px;">
+		<div class="blsm-meta-box">
+			<div class="blsm-field">
+				<label for="blsm-target-blocks"><?php esc_html_e( 'Target Blocks', 'block-style-maker' ); ?></label>
+				<select id="blsm-target-blocks" name="blsm_target_blocks[]" multiple style="width: 100%; height: 200px;">
 					<!-- Populated by JS -->
 				</select>
 				
 			</div>
 
-			<div class="bsm-field">
-				<label for="bsm-css-code"><?php esc_html_e( 'CSS Code', 'block-style-maker' ); ?></label>
-				<div class="bsm-helper-text">
-					<?php esc_html_e( 'Generated Selector: ', 'block-style-maker' ); ?> <code id="bsm-generated-selector"></code>
-					<button type="button" id="bsm-copy-selector" class="button button-small" style="margin-left: 10px;"><?php esc_html_e( 'Copy', 'block-style-maker' ); ?></button>
-					<span id="bsm-copy-success" style="display:none; margin-left: 10px; color: #007017; font-weight: 500;"><?php esc_html_e( 'Copied!', 'block-style-maker' ); ?></span>
+			<div class="blsm-field">
+				<label for="blsm-css-code"><?php esc_html_e( 'CSS Code', 'block-style-maker' ); ?></label>
+				<div class="blsm-helper-text">
+					<?php esc_html_e( 'Generated Selector: ', 'block-style-maker' ); ?> <code id="blsm-generated-selector"></code>
+					<button type="button" id="blsm-copy-selector" class="button button-small" style="margin-left: 10px;"><?php esc_html_e( 'Copy', 'block-style-maker' ); ?></button>
+					<span id="blsm-copy-success" style="display:none; margin-left: 10px; color: #007017; font-weight: 500;"><?php esc_html_e( 'Copied!', 'block-style-maker' ); ?></span>
 				</div>
-				<textarea id="bsm-css-code" name="bsm_css_code"><?php echo esc_textarea( $css_code ); ?></textarea>
+				<textarea id="blsm-css-code" name="blsm_css_code"><?php echo esc_textarea( $css_code ); ?></textarea>
 			</div>
 		</div>
 		
 		<!-- Hidden input to store selected values for JS to read on load -->
-		<input type="hidden" id="bsm-saved-blocks" value="<?php echo esc_attr( json_encode( $target_blocks ) ); ?>">
+		<input type="hidden" id="blsm-saved-blocks" value="<?php echo esc_attr( json_encode( $target_blocks ) ); ?>">
 		<?php
 	}
 
 	public function save_post( $post_id ) {
-		if ( ! isset( $_POST['bsm_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bsm_nonce'] ) ), 'bsm_save_style' ) ) {
+		if ( ! isset( $_POST['blsm_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['blsm_nonce'] ) ), 'blsm_save_style' ) ) {
 			return;
 		}
 
@@ -127,20 +127,20 @@ class BSM_Admin {
 			return;
 		}
 
-		if ( isset( $_POST['bsm_target_blocks'] ) ) {
-			$blocks = array_map( 'sanitize_text_field', wp_unslash( $_POST['bsm_target_blocks'] ) );
-			update_post_meta( $post_id, '_bsm_target_blocks', $blocks );
+		if ( isset( $_POST['blsm_target_blocks'] ) ) {
+			$blocks = array_map( 'sanitize_text_field', wp_unslash( $_POST['blsm_target_blocks'] ) );
+			update_post_meta( $post_id, '_blsm_target_blocks', $blocks );
 		} else {
-			delete_post_meta( $post_id, '_bsm_target_blocks' );
+			delete_post_meta( $post_id, '_blsm_target_blocks' );
 		}
 
-		if ( isset( $_POST['bsm_css_code'] ) ) {
+		if ( isset( $_POST['blsm_css_code'] ) ) {
 			// We allow CSS, so we don't use sanitize_text_field which strips tags.
 			// However, we should still be careful. Since we restricted to admins, it's generally acceptable.
 			// Ideally we would use a CSS sanitizer, but WP doesn't have a robust one built-in for this context easily accessible.
 			// For now, we trust the admin.
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			update_post_meta( $post_id, '_bsm_css_code', wp_unslash( $_POST['bsm_css_code'] ) );
+			update_post_meta( $post_id, '_blsm_css_code', wp_strip_all_tags( wp_unslash( $_POST['blsm_css_code'] ) ) );
 		}
 
 		// Update Cache
@@ -152,7 +152,7 @@ class BSM_Admin {
 		$new_columns = array();
 		foreach ( $columns as $key => $value ) {
 			if ( 'date' === $key ) {
-				$new_columns['bsm_blocks'] = __( 'Blocks', 'block-style-maker' );
+				$new_columns['blsm_blocks'] = __( 'Blocks', 'block-style-maker' );
 			}
 			$new_columns[ $key ] = $value;
 		}
@@ -160,8 +160,8 @@ class BSM_Admin {
 	}
 
 	public function render_admin_columns( $column, $post_id ) {
-		if ( 'bsm_blocks' === $column ) {
-			$target_blocks = get_post_meta( $post_id, '_bsm_target_blocks', true );
+		if ( 'blsm_blocks' === $column ) {
+			$target_blocks = get_post_meta( $post_id, '_blsm_target_blocks', true );
 			if ( is_array( $target_blocks ) && ! empty( $target_blocks ) ) {
 				// Clean up block names for display (e.g. core/paragraph -> paragraph)
 				$display_blocks = array_map( function( $block ) {

@@ -4,14 +4,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class BSM_Renderer {
+class BLSM_Renderer {
 
 	public function init() {
 		add_action( 'init', array( $this, 'register_styles' ), 99 );
 	}
 
 	public function register_styles() {
-		$registered_styles = get_option( 'bsm_registered_styles', array() );
+		$registered_styles = get_option( 'blsm_registered_styles', array() );
 
 		if ( empty( $registered_styles ) || ! is_array( $registered_styles ) ) {
 			return;

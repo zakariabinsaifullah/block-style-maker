@@ -3,7 +3,7 @@ Contributors: binsaifullah
 Tags: block style, block editor, gutenberg, style, custom blocks
 Requires at least: 6.0
 Tested up to: 6.9
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -43,7 +43,15 @@ Yes, it retrieves all registered blocks on your site.
 1.  Block Style Maker editor interface.
 2.  Selecting target blocks.
 
+== Third Party Resources ==
+*   Slim Select (v2.8.2) - https://slimselectjs.com/ - License: MIT. Source code: https://github.com/brianvoe/slim-select
+
 == Changelog ==
+
+= 1.0.1 =
+*   Fix: Updated code prefix to avoid conflicts.
+*   Fix: Improved data sanitization for CSS input.
+*   Fix: Added documentation for bundled resources.
 
 = 1.0.0 =
 *   Initial release.
