@@ -1,11 +1,11 @@
 jQuery(document).ready(function ($) {
-    const $targetBlocks = $('#blsm-target-blocks');
+    const $targetBlocks = $('#blsb-target-blocks');
     const $titleInput = $('#title');
-    const $generatedSelector = $('#blsm-generated-selector');
-    const $savedBlocksInput = $('#blsm-saved-blocks');
+    const $generatedSelector = $('#blsb-generated-selector');
+    const $savedBlocksInput = $('#blsb-saved-blocks');
 
     // Populate Blocks
-    if (blsmData && blsmData.blocks) {
+    if (blsbData && blsbData.blocks) {
         let savedBlocks = [];
         try {
             savedBlocks = JSON.parse($savedBlocksInput.val());
@@ -13,7 +13,7 @@ jQuery(document).ready(function ($) {
             savedBlocks = [];
         }
 
-        blsmData.blocks.forEach(function (block) {
+        blsbData.blocks.forEach(function (block) {
             const option = new Option(block.title + ' (' + block.name + ')', block.name);
             if (savedBlocks.includes(block.name)) {
                 option.selected = true;
@@ -23,7 +23,7 @@ jQuery(document).ready(function ($) {
 
         // Initialize Slim Select
         new SlimSelect({
-            select: '#blsm-target-blocks',
+            select: '#blsb-target-blocks',
             settings: {
                 placeholderText: 'Select Blocks',
                 searchPlaceholder: 'Search blocks...',
@@ -34,12 +34,12 @@ jQuery(document).ready(function ($) {
     // Initialize CodeMirror
     let editor;
     if (wp && wp.codeEditor) {
-        const editorSettings = $.extend({}, blsmData.codeEditor, {
+        const editorSettings = $.extend({}, blsbData.codeEditor, {
             lineNumbers: true,
             indentUnit: 4,
             tabSize: 4
         });
-        editor = wp.codeEditor.initialize($('#blsm-css-code'), editorSettings).codemirror;
+        editor = wp.codeEditor.initialize($('#blsb-css-code'), editorSettings).codemirror;
     }
 
     // Helper to slugify title
@@ -102,10 +102,10 @@ jQuery(document).ready(function ($) {
 
     // Copy to clipboard
     // Copy to clipboard
-    $('#blsm-copy-selector').on('click', function (e) {
+    $('#blsb-copy-selector').on('click', function (e) {
         e.preventDefault();
         const selectorText = $generatedSelector.text();
-        const $successMsg = $('#blsm-copy-success');
+        const $successMsg = $('#blsb-copy-success');
 
         if (!selectorText) return;
 

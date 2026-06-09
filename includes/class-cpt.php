@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class BLSM_CPT {
+class BLSB_CPT {
 
 	public function init() {
 		add_action( 'init', array( $this, 'register_post_type' ) );
@@ -12,37 +12,37 @@ class BLSM_CPT {
 
 	public function register_post_type() {
 		$labels = array(
-			'name'                  => _x( 'Block Styles', 'Post Type General Name', 'block-style-maker' ),
-			'singular_name'         => _x( 'Block Style', 'Post Type Singular Name', 'block-style-maker' ),
-			'menu_name'             => __( 'Block Styles', 'block-style-maker' ),
-			'name_admin_bar'        => __( 'Block Style', 'block-style-maker' ),
-			'archives'              => __( 'Item Archives', 'block-style-maker' ),
-			'attributes'            => __( 'Item Attributes', 'block-style-maker' ),
-			'parent_item_colon'     => __( 'Parent Item:', 'block-style-maker' ),
-			'all_items'             => __( 'All Block Styles', 'block-style-maker' ),
-			'add_new_item'          => __( 'Add New Style', 'block-style-maker' ),
-			'add_new'               => __( 'Add New', 'block-style-maker' ),
-			'new_item'              => __( 'New Style', 'block-style-maker' ),
-			'edit_item'             => __( 'Edit Style', 'block-style-maker' ),
-			'update_item'           => __( 'Update Style', 'block-style-maker' ),
-			'view_item'             => __( 'View Style', 'block-style-maker' ),
-			'view_items'            => __( 'View Block Styles', 'block-style-maker' ),
-			'search_items'          => __( 'Search Block Style', 'block-style-maker' ),
-			'not_found'             => __( 'Not found', 'block-style-maker' ),
-			'not_found_in_trash'    => __( 'Not found in Trash', 'block-style-maker' ),
-			'featured_image'        => __( 'Featured Image', 'block-style-maker' ),
-			'set_featured_image'    => __( 'Set featured image', 'block-style-maker' ),
-			'remove_featured_image' => __( 'Remove featured image', 'block-style-maker' ),
-			'use_featured_image'    => __( 'Use as featured image', 'block-style-maker' ),
-			'insert_into_item'      => __( 'Insert into item', 'block-style-maker' ),
-			'uploaded_to_this_item' => __( 'Uploaded to this item', 'block-style-maker' ),
-			'items_list'            => __( 'Items list', 'block-style-maker' ),
-			'items_list_navigation' => __( 'Items list navigation', 'block-style-maker' ),
-			'filter_items_list'     => __( 'Filter items list', 'block-style-maker' ),
+			'name'                  => _x( 'Block Styles', 'Post Type General Name', 'block-style-builder' ),
+			'singular_name'         => _x( 'Block Style', 'Post Type Singular Name', 'block-style-builder' ),
+			'menu_name'             => __( 'Block Styles', 'block-style-builder' ),
+			'name_admin_bar'        => __( 'Block Style', 'block-style-builder' ),
+			'archives'              => __( 'Item Archives', 'block-style-builder' ),
+			'attributes'            => __( 'Item Attributes', 'block-style-builder' ),
+			'parent_item_colon'     => __( 'Parent Item:', 'block-style-builder' ),
+			'all_items'             => __( 'All Block Styles', 'block-style-builder' ),
+			'add_new_item'          => __( 'Add New Style', 'block-style-builder' ),
+			'add_new'               => __( 'Add New', 'block-style-builder' ),
+			'new_item'              => __( 'New Style', 'block-style-builder' ),
+			'edit_item'             => __( 'Edit Style', 'block-style-builder' ),
+			'update_item'           => __( 'Update Style', 'block-style-builder' ),
+			'view_item'             => __( 'View Style', 'block-style-builder' ),
+			'view_items'            => __( 'View Block Styles', 'block-style-builder' ),
+			'search_items'          => __( 'Search Block Style', 'block-style-builder' ),
+			'not_found'             => __( 'Not found', 'block-style-builder' ),
+			'not_found_in_trash'    => __( 'Not found in Trash', 'block-style-builder' ),
+			'featured_image'        => __( 'Featured Image', 'block-style-builder' ),
+			'set_featured_image'    => __( 'Set featured image', 'block-style-builder' ),
+			'remove_featured_image' => __( 'Remove featured image', 'block-style-builder' ),
+			'use_featured_image'    => __( 'Use as featured image', 'block-style-builder' ),
+			'insert_into_item'      => __( 'Insert into item', 'block-style-builder' ),
+			'uploaded_to_this_item' => __( 'Uploaded to this item', 'block-style-builder' ),
+			'items_list'            => __( 'Items list', 'block-style-builder' ),
+			'items_list_navigation' => __( 'Items list navigation', 'block-style-builder' ),
+			'filter_items_list'     => __( 'Filter items list', 'block-style-builder' ),
 		);
 		$args   = array(
-			'label'               => __( 'Block Style', 'block-style-maker' ),
-			'description'         => __( 'Custom Block Styles', 'block-style-maker' ),
+			'label'               => __( 'Block Style', 'block-style-builder' ),
+			'description'         => __( 'Custom Block Styles', 'block-style-builder' ),
 			'labels'              => $labels,
 			'supports'            => array( 'title' ), // We use title for label, slug is auto-generated or editable
 			'hierarchical'        => false,
@@ -59,6 +59,6 @@ class BLSM_CPT {
 			'capability_type'     => 'page',
 			'menu_icon'           => 'dashicons-art',
 		);
-		register_post_type( 'blsm_style', $args );
+		register_post_type( 'blsb_style', $args );
 	}
 }
