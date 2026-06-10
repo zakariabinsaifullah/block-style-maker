@@ -16,6 +16,7 @@ class BLSB_Admin {
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
 		add_action( 'save_post', array( $this, 'save_post' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
+		add_action( 'admin_notices', array( $this, 'css_error_notice' ) );
 		
 		// Custom Columns
 		add_filter( 'manage_blsb_style_posts_columns', array( $this, 'add_admin_columns' ) );
@@ -137,11 +138,37 @@ class BLSB_Admin {
 		if ( isset( $_POST['blsb_css_code'] ) ) {
 			$helper = new BLSB_Helper();
 			$sanitized_css = $helper->sanitize_css( wp_unslash( $_POST['blsb_css_code'] ) );
-			update_post_meta( $post_id, '_blsb_css_code', $sanitized_css );
+
+			// Only overwrite the stored CSS when sanitization succeeds. If the CSS
+			// is flagged as unsafe we keep the previously saved value instead of
+			// blanking it out, and surface a notice to the editor.
+			if ( is_wp_error( $sanitized_css ) ) {
+				set_transient( 'blsb_css_error_' . $post_id, $sanitized_css->get_error_message(), 60 );
+			} else {
+				update_post_meta( $post_id, '_blsb_css_code', $sanitized_css );
+			}
 		}
 
 		// Update Cache
 		$this->cache->update_cache();
+	}
+
+	public function css_error_notice() {
+		global $post;
+
+		if ( ! $post || 'blsb_style' !== $post->post_type ) {
+			return;
+		}
+
+		$message = get_transient( 'blsb_css_error_' . $post->ID );
+		if ( $message ) {
+			delete_transient( 'blsb_css_error_' . $post->ID );
+			printf(
+				'<div class="notice notice-error is-dismissible"><p><strong>%s</strong> %s</p></div>',
+				esc_html__( 'Block Style Builder:', 'block-style-builder' ),
+				esc_html( $message . ' ' . __( 'Your previously saved CSS was kept unchanged.', 'block-style-builder' ) )
+			);
+		}
 	}
 
 	public function add_admin_columns( $columns ) {
