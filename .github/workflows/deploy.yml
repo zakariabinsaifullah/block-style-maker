@@ -18,5 +18,5 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: block-style-builder
+          SLUG: block-styles-manager
           # The action automatically uses .distignore to exclude files

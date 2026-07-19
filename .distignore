@@ -1,6 +1,7 @@
 # Directories
 /.github
 /.git
+/.claude
 /.vscode
 /.idea
 /node_modules

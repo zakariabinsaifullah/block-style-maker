@@ -1,18 +1,29 @@
-.blsb-meta-box {
+.blsm-meta-box {
     padding: 10px;
 }
 
-.blsb-field {
+.blsm-field {
     margin-bottom: 20px;
 }
 
-.blsb-field label {
+.blsm-field label {
     display: block;
     font-weight: 600;
     margin-bottom: 5px;
 }
 
-.blsb-helper-text {
+.blsm-field label.blsm-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.blsm-field .description {
+    font-weight: 400;
+    margin: 4px 0 0;
+}
+
+.blsm-helper-text {
     background: #f0f0f1;
     padding: 10px;
     border-left: 4px solid #72aee6;
@@ -22,7 +33,7 @@
     align-items: center;
 }
 
-.blsb-helper-text code {
+.blsm-helper-text code {
     background: none;
     font-weight: bold;
     color: #2271b1;
@@ -43,4 +54,40 @@
 .CodeMirror {
     border: 1px solid #ccc;
     height: 300px;
+}
+
+/* Advisory scope warning */
+.blsm-scope-warning {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #fcf9e8;
+    border-left: 4px solid #dba617;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.blsm-scope-warning code {
+    background: #fff;
+    border: 1px solid #f0e6c0;
+    color: #8a6d3b;
+    padding: 1px 5px;
+}
+
+/* Live preview */
+.blsm-preview-wrap {
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    background:
+        linear-gradient(45deg, #f6f7f7 25%, transparent 25%) 0 0/16px 16px,
+        linear-gradient(-45deg, #f6f7f7 25%, transparent 25%) 0 8px/16px 16px,
+        linear-gradient(45deg, transparent 75%, #f6f7f7 75%) 8px -8px/16px 16px,
+        linear-gradient(-45deg, transparent 75%, #f6f7f7 75%) -8px 0/16px 16px,
+        #fff;
+}
+
+.blsm-preview {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border: 0;
 }

@@ -18,20 +18,20 @@ jobs:
       - name: Prepare Release Artifact
         run: |
           # 1. Create a temporary directory for the plugin zip
-          mkdir block-style-builder
+          mkdir block-styles-manager
 
           # 2. Copy project files to the temporary directory
-          rsync -rc --exclude-from='.distignore' --exclude 'block-style-builder' . block-style-builder/
+          rsync -rc --exclude-from='.distignore' --exclude 'block-styles-manager' . block-styles-manager/
 
           # 3. CLEANUP: Force remove any .DS_Store files that slipped through
-          find block-style-builder -name ".DS_Store" -type f -delete
+          find block-styles-manager -name ".DS_Store" -type f -delete
 
           # 4. Zip the clean directory
-          zip -r block-style-builder.zip block-style-builder
+          zip -r block-styles-manager.zip block-styles-manager
       - name: Create Release
         uses: ncipollo/release-action@v1.14.0
         with:
-          artifacts: 'block-style-builder.zip'
+          artifacts: 'block-styles-manager.zip'
           token: ${{ secrets.TOKEN }}
           allowUpdates: true
           makeLatest: true
